@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#8B1538">
+    <meta name="description" content="Simulador de partidos de la Vinotinto - Selección Venezolana de Fútbol">
+    <title>Vinotinto Simulator ⚽</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Pantalla de Inicio -->
+    <div id="homeScreen" class="screen active">
+        <div class="hero-section">
+            <div class="hero-content">
+                <div class="logo-container">
+                    <div class="venezuela-flag">
+                        <div class="flag-stripe yellow"></div>
+                        <div class="flag-stripe blue"></div>
+                        <div class="flag-stripe red"></div>
+                    </div>
+                </div>
+                <h1 class="main-title">
+                    <span class="vinotinto-text">VINOTINTO</span>
+                    <span class="simulator-text">SIMULATOR</span>
+                </h1>
+                <p class="subtitle">Simula partidos de la Selección Venezolana</p>
+                <button class="btn-primary" onclick="showScreen('setupScreen')">
+                    <span>⚽ Iniciar Partido</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Configuración -->
+    <div id="setupScreen" class="screen">
+        <div class="setup-container">
+            <button class="btn-back" onclick="showScreen('homeScreen')">← Volver</button>
+
+            <h2 class="screen-title">Configurar Partido</h2>
+
+            <!-- Selección de Rival -->
+            <div class="setup-section">
+                <h3 class="section-title">🌍 Selecciona el Rival</h3>
+                <div class="rival-grid" id="rivalGrid"></div>
+            </div>
+
+            <!-- Formación de Venezuela -->
+            <div class="setup-section">
+                <h3 class="section-title">🇻🇪 Alineación de Venezuela</h3>
+                <div class="formation-selector">
+                    <label>Formación:</label>
+                    <select id="formationSelect" onchange="updateFormation()">
+                        <option value="4-4-2">4-4-2</option>
+                        <option value="4-3-3">4-3-3</option>
+                        <option value="3-5-2">3-5-2</option>
+                        <option value="4-2-3-1">4-2-3-1</option>
+                    </select>
+                </div>
+                <div class="field-container">
+                    <div class="football-field" id="footballField"></div>
+                </div>
+            </div>
+
+            <button class="btn-primary btn-start-match" onclick="startMatch()">
+                <span>🎮 Comenzar Partido</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Pantalla del Partido en Vivo -->
+    <div id="matchScreen" class="screen">
+        <div class="match-container">
+            <!-- Header del Partido -->
+            <div class="match-header">
+                <div class="team-section home">
+                    <img src="" alt="" class="team-logo" id="homeFlag">
+                    <h3>VENEZUELA</h3>
+                </div>
+                <div class="scoreboard">
+                    <div class="score-display">
+                        <span class="score" id="homeScore">0</span>
+                        <span class="separator">-</span>
+                        <span class="score" id="awayScore">0</span>
+                    </div>
+                    <div class="match-time" id="matchTime">0'</div>
+                </div>
+                <div class="team-section away">
+
+                    <img src="" alt="" class="team-logo" id="awayFlag">
+                    <h3 id="rivalName">RIVAL</h3>
+                </div>
+            </div>
+
+            <!-- Estadísticas en Vivo -->
+            <div class="live-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Posesión</span>
+                    <div class="possession-bar">
+                        <div class="possession-home" id="possessionHome" style="width: 50%">50%</div>
+                        <div class="possession-away" id="possessionAway" style="width: 50%">50%</div>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-value" id="shotsHome">0</span>
+                        <span class="stat-name">Tiros</span>
+                        <span class="stat-value" id="shotsAway">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="cornersHome">0</span>
+                        <span class="stat-name">Corners</span>
+                        <span class="stat-value" id="cornersAway">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="foulsHome">0</span>
+                        <span class="stat-name">Faltas</span>
+                        <span class="stat-value" id="foulsAway">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feed de Incidencias -->
+            <div class="incidents-container">
+                <h3 class="incidents-title">📋 Incidencias del Partido</h3>
+                <div class="incidents-feed" id="incidentsFeed"></div>
+            </div>
+
+            <!-- Botón de Estadísticas Finales -->
+            <button class="btn-stats" id="btnFinalStats" onclick="showFinalStats()" style="display: none;">
+                Ver Estadísticas Finales
+            </button>
+        </div>
+    </div>
+
+    <!-- Pantalla de Estadísticas Finales -->
+    <div id="statsScreen" class="screen">
+        <div class="stats-container">
+            <h2 class="screen-title">📊 Estadísticas Finales</h2>
+
+            <div class="final-score">
+                <div class="final-team">
+                    <img src="" alt="" class="final-logo" id="finalHomeFlag">
+                    <h3>VENEZUELA</h3>
+                    <div class="final-score-number" id="finalHomeScore">0</div>
+                </div>
+                <div class="vs">VS</div>
+                <div class="final-team">
+                    <img src="" alt="" class="final-logo" id="finalAwayFlag">
+                    <h3 id="finalRivalName">RIVAL</h3>
+                    <div class="final-score-number" id="finalAwayScore">0</div>
+                </div>
+            </div>
+
+            <!-- Goleadores -->
+            <div class="stats-section">
+                <h3 class="stats-section-title">⚽ Goleadores</h3>
+                <div id="scorersList" class="scorers-list"></div>
+            </div>
+
+            <!-- Tarjetas -->
+            <div class="stats-section">
+                <h3 class="stats-section-title">🟨🟥 Tarjetas</h3>
+                <div id="cardsList" class="cards-list"></div>
+            </div>
+
+            <!-- Estadísticas Detalladas -->
+            <div class="stats-section">
+                <h3 class="stats-section-title">📈 Estadísticas Detalladas</h3>
+                <div class="detailed-stats" id="detailedStats"></div>
+            </div>
+
+            <div class="final-buttons">
+                <button class="btn-primary" onclick="showScreen('setupScreen')">
+                    🔄 Nuevo Partido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Selección de Jugador -->
+    <div id="playerModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 class="modal-title">Seleccionar Jugador</h3>
+            <div id="playerList" class="player-list">
+                <!-- Se llena dinámicamente -->
+            </div>
+            <button class="btn-secondary"
+                style="margin: 20px 0 0 0; width: 100%; border-color: var(--vinotinto); color: var(--vinotinto);"
+                onclick="closePlayerModal()">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

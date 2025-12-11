@@ -1,0 +1,26 @@
+{
+    "name": "Vinotinto Simulator",
+    "short_name": "Vinotinto Sim",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#8B1538",
+    "theme_color": "#8B1538",
+    "description": "Simula partidos de la selección venezolana de fútbol",
+    "icons": [
+        {
+            "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/26bd.png",
+            "sizes": "72x72",
+            "type": "image/png"
+        },
+        {
+            "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/26bd.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/26bd.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
